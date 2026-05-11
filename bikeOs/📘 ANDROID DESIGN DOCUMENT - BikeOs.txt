@@ -1,0 +1,319 @@
+📘 ANDROID DESIGN DOCUMENT
+RideOS — Bike Infotainment App
+
+Platform: Android
+Orientation: Landscape-only (Horizontal)
+Device: Mobile phone mounted on bike handle
+
+1. PLATFORM CONSTRAINTS (ANDROID REALITY)
+Supported Devices
+
+Android phones (6–7.5 inch)
+
+Minimum Android version: Android 9 (API 28)
+
+Aspect ratios supported:
+
+18:9
+
+19.5:9
+
+20:9
+
+Orientation Rules
+
+Orientation LOCKED to LANDSCAPE
+
+Portrait mode disabled at OS level
+
+App launches directly into landscape
+
+2. SYSTEM UI HANDLING (CRITICAL)
+Immersive Mode
+
+Status bar: ❌ hidden
+
+Navigation bar: ❌ hidden
+
+Gesture navigation: ❌ disabled inside app
+
+Result:
+👉 App feels like embedded bike dashboard
+
+Android Flags
+
+FLAG_FULLSCREEN
+
+SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+
+SCREEN_ORIENTATION_LANDSCAPE
+
+3. ANDROID CANVAS & SCALING
+Base Design Reference
+
+Figma reference frame: 1920 × 1080
+
+Runtime Scaling
+
+Android auto-scales based on:
+
+dp units
+
+Screen DPI
+
+Practical Landscape Canvas
+
+Typical phone landscape:
+
+1080 × 2400 (logical pixels)
+
+UI scales proportionally
+
+No cropping allowed
+
+4. LAYOUT PHILOSOPHY (ANDROID-SPECIFIC)
+Allowed
+
+✅ Fixed-position layouts
+✅ Constraint-based UI
+✅ Horizontal flow
+✅ Edge-to-edge content
+
+Not Allowed
+
+❌ Vertical scrolling
+❌ RecyclerViews
+❌ Swipe gestures
+❌ Hidden menus
+
+5. GRID SYSTEM (ANDROID)
+Layout System
+
+ConstraintLayout (recommended)
+
+Horizontal zones instead of vertical stacks
+
+Zones
+| LEFT INFO | CENTER MAP | RIGHT STATUS |
+|---------------------------------------|
+|        BOTTOM ACTION BAR               |
+
+Each zone has fixed height, flexible width.
+
+6. COLOR SYSTEM (ANDROID DARK MODE)
+Role	Color
+App Background	#121214
+Surface / Cards	#1E1E22
+Primary Text	#FFFFFF
+Secondary Text	#B3B3B7
+Accent	#00A3FF
+SOS / Danger	#FF3B30
+
+Dark mode forced
+
+No light theme
+
+7. TYPOGRAPHY (ANDROID SAFE)
+Font
+
+Default: Roboto
+
+Fallback: Sans-serif
+
+Sizes (scaled in sp)
+Role	Size
+Speed Display	64–72sp
+Headings	28–32sp
+Buttons	22–26sp
+Labels	18–20sp
+
+👉 Numbers prioritized over text.
+
+8. CORE SCREENS (ANDROID LANDSCAPE)
+🏍 SCREEN 1 — RIDING DASHBOARD
+Purpose
+
+Primary riding screen. Always visible.
+
+Layout Structure
+| SPEED | MINI MAP (Google Maps SDK) | TIME + BATTERY |
+|------------------------------------------------|
+| MUSIC | CALL | NAV | SOS | SETTINGS |
+Android Implementation
+
+Speed: TextView
+
+Map: MapView / SupportMapFragment
+
+Bottom bar: Fixed LinearLayout
+
+Rules
+
+Bottom bar always visible
+
+No overlays on map
+
+SOS button visually dominant
+
+📍 SCREEN 2 — NAVIGATION MODE
+Purpose
+
+Turn-by-turn riding navigation
+
+Layout
+| BACK | DESTINATION |
+|-------------------|
+|      FULL MAP     |
+|-------------------|
+| ETA | TURN | DIST |
+Android Notes
+
+Map occupies max width
+
+Bottom info bar fixed
+
+Voice navigation default ON
+
+📞 SCREEN 3 — CALL OVERLAY
+Purpose
+
+Handle calls safely while riding
+
+Behavior
+
+Full-screen takeover
+
+Blocks all other interactions
+
+Controls
+
+Accept (Green)
+
+Reject (Red)
+
+Android APIs
+
+Call state listener
+
+Bluetooth headset routing
+
+🎵 SCREEN 4 — MUSIC CONTROL
+Purpose
+
+Control media playback
+
+Layout
+| SONG TITLE |
+| ARTIST     |
+| ⏮ PLAY ⏭ |
+Android APIs
+
+MediaSession
+
+Notification listener (optional)
+
+🚨 SCREEN 5 — SOS MODE
+Purpose
+
+Emergency response
+
+Interaction Rules
+
+Long press (3 seconds)
+
+Countdown animation
+
+Audio confirmation
+
+Android APIs
+
+SMS Manager
+
+Location services
+
+Offline SMS fallback
+
+9. BUTTON & TOUCH SPEC
+Touch Targets
+
+Minimum height: 96dp
+
+Minimum width: 96dp
+
+Feedback
+
+Haptic vibration on tap
+
+Color state change
+
+Optional sound feedback
+
+10. MOTION & ANIMATION
+Allowed
+
+Fade in/out
+
+Subtle scale on tap
+
+Map easing
+
+Forbidden
+
+❌ Bounce
+❌ Vertical slides
+❌ Swipe gestures
+
+Reason: motion sickness + distraction.
+
+11. PERMISSION FLOW (ANDROID)
+Required Permissions
+
+Location (Always)
+
+Phone state
+
+SMS send
+
+Bluetooth
+
+Media access
+
+UI Rule
+
+One permission per screen
+
+Landscape explanation panel
+
+Large “ALLOW” button
+
+12. PERFORMANCE CONSTRAINTS
+
+Map refresh throttled
+
+Background services minimized
+
+Battery usage comparable to Google Maps
+
+13. ACCESSIBILITY & SAFETY
+
+High contrast colors
+
+Voice feedback on actions
+
+No text < 18sp
+
+No multitasking inside app
+
+14. ANDROID DESIGN SUMMARY
+
+This app behaves like:
+
+❌ Not a normal mobile app
+
+❌ Not Android Auto
+
+✅ A vehicle dashboard running on Android phone
+
+Landscape is not optional.
+Scrolling is forbidden.
+Calm UI = safety.

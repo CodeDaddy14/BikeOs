@@ -1,0 +1,274 @@
+COMPLETE FREE TECH STACK
+RideOS — Android Bike Infotainment App
+1. PLATFORM & LANGUAGE
+Operating System
+
+Android OS
+
+Minimum: Android 9 (API 28)
+(covers ~90% devices in India)
+
+Programming Language
+
+Kotlin
+
+Modern
+
+Officially supported
+
+Better performance than Flutter for maps & sensors
+
+100% free
+
+2. UI & LAYOUT (FREE)
+UI Framework
+
+Jetpack Compose
+
+No XML boilerplate
+
+Perfect for landscape, fixed layouts
+
+Material 3 components (free)
+
+Why Compose?
+
+Easy to lock orientation
+
+Constraint-free horizontal layouts
+
+Smooth animations
+
+Less code, fewer bugs
+
+3. MAP & NAVIGATION (FREE)
+Map Provider
+
+OpenStreetMap (OSM)
+
+Map SDK
+
+OSMDroid
+
+100% open source
+
+No API keys
+
+No usage limits
+
+Navigation Engine
+
+GraphHopper (Open Source)
+
+Offline navigation possible
+
+Turn-by-turn routing
+
+Free for self-hosted / offline use
+
+💡 This avoids Google Maps paid pricing completely.
+
+4. GPS, SPEED & LOCATION (FREE)
+APIs
+
+Android Location Services (GPS)
+
+FusedLocationProvider (free)
+
+Speed Calculation
+
+GPS delta-based speed
+
+Sensor smoothing (Kalman filter – open source)
+
+5. MUSIC CONTROL (FREE)
+Media APIs
+
+Android MediaSession API
+
+MediaController
+
+Supported Sources
+
+Spotify
+
+YouTube Music
+
+Local files
+
+💡 You control playback without paying Spotify.
+
+6. CALL HANDLING (FREE)
+APIs
+
+TelephonyManager
+
+CallStateListener
+
+Features
+
+Detect incoming calls
+
+Accept / reject
+
+Route audio via Bluetooth
+
+⚠️ Requires user permissions but no cost.
+
+7. VOICE FEEDBACK (FREE)
+Text-to-Speech
+
+Android TTS Engine
+
+Built-in
+
+Offline
+
+Free
+
+Use Cases
+
+Turn announcements
+
+SOS confirmation
+
+Button feedback
+
+8. SOS & EMERGENCY SYSTEM (FREE)
+SMS Sending
+
+Android SmsManager
+
+Location Sharing
+
+GPS coordinates in SMS
+
+Google Maps link (free)
+
+Emergency Contacts
+
+Stored locally (Room DB)
+
+No backend needed.
+
+9. DATA STORAGE (FREE)
+Local Database
+
+Room (SQLite)
+
+Ride history
+
+Emergency contacts
+
+Settings
+
+Preferences
+
+DataStore
+
+Faster than SharedPreferences
+
+10. BLUETOOTH (FREE)
+Bluetooth APIs
+
+Bluetooth Classic
+
+Bluetooth LE (optional)
+
+Use Cases
+
+Helmet audio
+
+Button controls (future)
+
+11. CRASH DETECTION (OPTIONAL, FREE)
+Sensors
+
+Accelerometer
+
+Gyroscope
+
+Logic
+
+Threshold-based impact detection
+
+Open-source crash detection algorithms
+
+12. BACKGROUND SERVICES (FREE)
+Services
+
+Foreground Service (mandatory for GPS)
+
+WorkManager (low priority tasks)
+
+13. PERFORMANCE & BATTERY (FREE TOOLS)
+Tools
+
+Android Profiler
+
+Battery Historian
+
+14. SECURITY (FREE)
+
+Runtime permission handling
+
+Encrypted Room DB (SQLCipher – open source)
+
+No cloud storage
+
+15. CI/CD & BUILD (FREE)
+Version Control
+
+GitHub (Free tier)
+
+CI/CD
+
+GitHub Actions
+
+Build APK
+
+Run tests
+
+Distribution
+
+Direct APK
+
+Google Play (one-time fee only)
+
+16. ANALYTICS (FREE & OPTIONAL)
+Options
+
+Self-logged events (Room DB)
+
+Open-source analytics (e.g., PostHog self-hosted – optional)
+
+💡 You can skip analytics entirely.
+
+17. DEVELOPMENT TOOLS (FREE)
+
+Android Studio
+
+Figma (free plan)
+
+Emulator + physical device testing
+
+18. TECH STACK SUMMARY TABLE
+Layer	Technology
+Language	Kotlin
+UI	Jetpack Compose
+Maps	OpenStreetMap + OSMDroid
+Navigation	GraphHopper
+Media	MediaSession
+Calls	TelephonyManager
+Voice	Android TTS
+Storage	Room + DataStore
+SOS	SMS + GPS
+CI/CD	GitHub Actions
+19. WHY THIS STACK IS PERFECT FOR YOU
+
+✔ 100% free
+✔ No vendor lock-in
+✔ No API usage billing
+✔ Offline capable
+✔ Android-native performance
+✔ Perfect for bike mounting
