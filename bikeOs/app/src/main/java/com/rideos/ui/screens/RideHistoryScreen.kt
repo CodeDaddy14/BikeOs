@@ -3,7 +3,6 @@ package com.rideos.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.Icon
@@ -14,8 +13,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.rideos.ui.components.BikeButton
 import com.rideos.ui.components.InfoCard
+import com.rideos.ui.components.RideOSScreenHeader
 
 @Composable
 fun RideHistoryScreen(
@@ -24,35 +23,17 @@ fun RideHistoryScreen(
     // Mock Data for now
     var currentIndex by remember { mutableStateOf(0) }
     val totalRides = 5
-    
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(16.dp),
+            .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Header
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            BikeButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                label = "Back",
-                onClick = onBack,
-                modifier = Modifier.size(96.dp)
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            Text(
-                text = "RIDE HISTORY",
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.weight(1f))
-        }
+        RideOSScreenHeader(title = "RIDE HISTORY", onBack = onBack)
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Content Area (Fixed layout, no scroll)
         Row(
@@ -90,7 +71,7 @@ fun RideHistoryScreen(
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.secondary
                 )
-                
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -117,3 +98,4 @@ fun RideHistoryScreen(
         }
     }
 }
+

@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Warning
@@ -27,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.rideos.data.EmergencyContact
 import com.rideos.ui.components.BikeButton
+import com.rideos.ui.components.RideOSEmptyState
+import com.rideos.ui.components.RideOSScreenHeader
 import com.rideos.utils.ContactsRepository
 import com.rideos.utils.PhoneContact
 import com.rideos.viewmodels.EmergencyContactsViewModel
@@ -45,63 +46,28 @@ fun EmergencyContactsScreen(
             .background(MaterialTheme.colorScheme.background)
             .padding(12.dp)
     ) {
-        // Header
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BikeButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                label = "Back",
-                onClick = onBack,
-                modifier = Modifier.size(96.dp)
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "SOS CONTACTS",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-                Text(
-                    text = "These numbers receive your location when SOS fires",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.secondary
+        RideOSScreenHeader(
+            title = "SOS CONTACTS",
+            subtitle = "These numbers receive your location when SOS fires",
+            onBack = onBack,
+            trailing = {
+                BikeButton(
+                    icon = Icons.Default.Add,
+                    label = "Add",
+                    onClick = { pickerOpen = true },
+                    modifier = Modifier.size(96.dp)
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
-            BikeButton(
-                icon = Icons.Default.Add,
-                label = "Add",
-                onClick = { pickerOpen = true },
-                modifier = Modifier.size(96.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
+        )
 
         if (contacts.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        Icons.Default.Warning,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.size(64.dp)
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "No emergency contacts yet",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = "Tap ADD to pick one from your phone contacts",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                }
-            }
+            RideOSEmptyState(
+                icon = Icons.Default.Warning,
+                title = "No emergency contacts yet",
+                subtitle = "Tap ADD to pick one from your phone contacts",
+                tint = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.fillMaxSize()
+            )
         } else {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),

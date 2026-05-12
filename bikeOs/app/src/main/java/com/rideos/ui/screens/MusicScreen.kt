@@ -7,7 +7,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.MusicOff
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -20,10 +21,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.rideos.ui.components.BikeButton
+import com.rideos.ui.components.RideOSEmptyState
+import com.rideos.ui.components.RideOSScreenHeader
 import com.rideos.viewmodels.MusicViewModel
 
 @Composable
@@ -55,61 +59,35 @@ fun MusicScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(12.dp)
     ) {
-        // Header
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            BikeButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                label = "Back",
-                onClick = onBack,
-                modifier = Modifier.size(96.dp)
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            Text(
-                text = "MUSIC PLAYER",
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            // Balance the row
-            Spacer(modifier = Modifier.weight(1f))
-            Spacer(modifier = Modifier.size(96.dp))
-        }
+        RideOSScreenHeader(title = "MUSIC PLAYER", onBack = onBack)
 
-        Spacer(modifier = Modifier.weight(1f))
-
-        // Track info
         when {
-            !hasPermission -> {
-                Text(
-                    text = "Audio permission required",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-                Text(
-                    text = "Grant access to play local music",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.secondary
-                )
-            }
-            tracks.isEmpty() -> {
-                Text(
-                    text = "No music found on device",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
-            else -> {
+            !hasPermission -> RideOSEmptyState(
+                icon = Icons.Default.MusicOff,
+                title = "Audio permission required",
+                subtitle = "Grant access to play local music",
+                modifier = Modifier.fillMaxSize()
+            )
+            tracks.isEmpty() -> RideOSEmptyState(
+                icon = Icons.Default.LibraryMusic,
+                title = "No music found on device",
+                modifier = Modifier.fillMaxSize()
+            )
+            else -> Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Spacer(modifier = Modifier.weight(1f))
+
                 Text(
                     text = current?.title ?: "—",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
                 )
                 Text(
                     text = current?.artist ?: "",
@@ -117,35 +95,38 @@ fun MusicScreen(
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 32.dp)
                 )
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(32.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    BikeButton(
+                        icon = Icons.Default.SkipPrevious,
+                        label = "Prev",
+                        onClick = { viewModel.previous() },
+                        modifier = Modifier.size(96.dp)
+                    )
+                    BikeButton(
+                        icon = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        label = if (isPlaying) "Pause" else "Play",
+                        onClick = { viewModel.playPause() },
+                        modifier = Modifier.size(120.dp)
+                    )
+                    BikeButton(
+                        icon = Icons.Default.SkipNext,
+                        label = "Next",
+                        onClick = { viewModel.next() },
+                        modifier = Modifier.size(96.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.weight(1f))
             }
         }
-
-        // Controls
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(32.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            BikeButton(
-                icon = Icons.Default.SkipPrevious,
-                label = "Prev",
-                onClick = { viewModel.previous() }
-            )
-            BikeButton(
-                icon = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                label = if (isPlaying) "Pause" else "Play",
-                onClick = { viewModel.playPause() },
-                modifier = Modifier.size(120.dp) // Larger play button
-            )
-            BikeButton(
-                icon = Icons.Default.SkipNext,
-                label = "Next",
-                onClick = { viewModel.next() }
-            )
-        }
-
-        Spacer(modifier = Modifier.weight(1f))
     }
 }
+
 

@@ -9,8 +9,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.PersonOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -21,6 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.rideos.ui.components.BikeButton
+import com.rideos.ui.components.RideOSEmptyState
+import com.rideos.ui.components.RideOSScreenHeader
 import com.rideos.utils.ContactsRepository
 import com.rideos.utils.PhoneContact
 import kotlinx.coroutines.launch
@@ -63,39 +65,35 @@ fun ContactsScreen(
             .background(MaterialTheme.colorScheme.background)
             .padding(12.dp)
     ) {
-        // Header
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BikeButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                label = "Back",
-                onClick = onBack,
-                modifier = Modifier.size(96.dp)
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            Text(
-                text = "CONTACTS",
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            BikeButton(
-                icon = Icons.Default.Warning,
-                label = "SOS List",
-                onClick = onManageEmergency,
-                isDanger = true,
-                modifier = Modifier.size(96.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
+        RideOSScreenHeader(
+            title = "CONTACTS",
+            onBack = onBack,
+            trailing = {
+                BikeButton(
+                    icon = Icons.Default.Warning,
+                    label = "SOS List",
+                    onClick = onManageEmergency,
+                    isDanger = true,
+                    modifier = Modifier.size(96.dp)
+                )
+            }
+        )
 
         when {
-            !hasPermission -> CenterText("Contacts permission required")
+            !hasPermission -> RideOSEmptyState(
+                icon = Icons.Default.PersonOff,
+                title = "Contacts permission required",
+                modifier = Modifier.fillMaxSize()
+            )
             loading -> Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) { CircularProgressIndicator() }
-            contacts.isEmpty() -> CenterText("No contacts found")
+            contacts.isEmpty() -> RideOSEmptyState(
+                icon = Icons.Default.PersonOff,
+                title = "No contacts found",
+                modifier = Modifier.fillMaxSize()
+            )
             else -> LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
                 contentPadding = PaddingValues(4.dp),
@@ -160,19 +158,5 @@ private fun ContactTile(contact: PhoneContact, onCall: () -> Unit) {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun CenterText(text: String) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.onBackground
-        )
     }
 }
