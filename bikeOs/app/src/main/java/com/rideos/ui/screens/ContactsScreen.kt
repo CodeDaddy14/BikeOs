@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,7 +26,10 @@ import com.rideos.utils.PhoneContact
 import kotlinx.coroutines.launch
 
 @Composable
-fun ContactsScreen(onBack: () -> Unit) {
+fun ContactsScreen(
+    onBack: () -> Unit,
+    onManageEmergency: () -> Unit = {}
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -74,7 +78,13 @@ fun ContactsScreen(onBack: () -> Unit) {
                 color = MaterialTheme.colorScheme.onBackground
             )
             Spacer(modifier = Modifier.weight(1f))
-            Spacer(modifier = Modifier.size(96.dp))
+            BikeButton(
+                icon = Icons.Default.Warning,
+                label = "SOS List",
+                onClick = onManageEmergency,
+                isDanger = true,
+                modifier = Modifier.size(96.dp)
+            )
         }
 
         Spacer(modifier = Modifier.height(8.dp))

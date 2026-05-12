@@ -93,15 +93,28 @@ class MainActivity : ComponentActivity() {
                             com.rideos.ui.screens.MusicScreen(onBack = { navController.popBackStack() })
                         }
                         composable("contacts") {
-                            com.rideos.ui.screens.ContactsScreen(onBack = { navController.popBackStack() })
+                            com.rideos.ui.screens.ContactsScreen(
+                                onBack = { navController.popBackStack() },
+                                onManageEmergency = { navController.navigate("emergency_contacts") }
+                            )
                         }
                         composable("sos") {
                             com.rideos.ui.screens.SosScreen(
                                 onCancel = { navController.popBackStack() },
                                 onTriggered = {
-                                    // Trigger SOS logic here or inside SosScreen
+                                    // SOS was actually fired and reported success — return to dashboard.
                                     navController.popBackStack()
+                                },
+                                onManageContacts = {
+                                    navController.navigate("emergency_contacts") {
+                                        popUpTo("dashboard")
+                                    }
                                 }
+                            )
+                        }
+                        composable("emergency_contacts") {
+                            com.rideos.ui.screens.EmergencyContactsScreen(
+                                onBack = { navController.popBackStack() }
                             )
                         }
                         composable("history") {
