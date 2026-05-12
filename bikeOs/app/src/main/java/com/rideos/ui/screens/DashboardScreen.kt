@@ -5,9 +5,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -31,7 +31,8 @@ fun DashboardScreen(
     onMusicClick: () -> Unit,
     onSosClick: () -> Unit,
     onHistoryClick: () -> Unit,
-    onNavClick: () -> Unit
+    onNavClick: () -> Unit,
+    onPhoneClick: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -79,7 +80,7 @@ fun DashboardScreen(
                 BikeButton(
                     icon = Icons.Default.Call,
                     label = "Phone",
-                    onClick = {},
+                    onClick = onPhoneClick,
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
             }
@@ -94,7 +95,7 @@ fun DashboardScreen(
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
                 BikeButton(
-                    icon = Icons.Default.Settings,
+                    icon = Icons.Default.History,
                     label = "History",
                     onClick = onHistoryClick,
                     modifier = Modifier.weight(1f).fillMaxHeight()

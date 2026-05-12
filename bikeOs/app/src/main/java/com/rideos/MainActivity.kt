@@ -3,6 +3,7 @@ package com.rideos
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
 import android.view.WindowInsetsController
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -24,29 +26,46 @@ import com.rideos.ui.theme.RideOSTheme
 
 class MainActivity : ComponentActivity() {
 
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean ->
-        if (isGranted) {
+    private val requestPermissionsLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        // Start the foreground service as long as we have at least the location permission.
+        if (results[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
             startRideRecordingService()
-        } else {
-            // Handle permission denial
         }
+    }
+
+    private fun requiredPermissions(): Array<String> {
+        val perms = mutableListOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.ANSWER_PHONE_CALLS,
+            Manifest.permission.CALL_PHONE,
+            Manifest.permission.READ_CONTACTS,
+            Manifest.permission.READ_CALL_LOG,
+            Manifest.permission.SEND_SMS
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            perms.add(Manifest.permission.POST_NOTIFICATIONS)
+            perms.add(Manifest.permission.READ_MEDIA_AUDIO)
+        } else {
+            perms.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
+        return perms.toTypedArray()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        when {
-            ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED -> {
-                startRideRecordingService()
-            }
-            else -> {
-                requestPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-            }
+        val toRequest = requiredPermissions().filter {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+
+        if (toRequest.isEmpty()) {
+            startRideRecordingService()
+        } else {
+            requestPermissionsLauncher.launch(toRequest.toTypedArray())
         }
 
         setContent {
@@ -66,11 +85,15 @@ class MainActivity : ComponentActivity() {
                                 onMusicClick = { navController.navigate("music") },
                                 onSosClick = { navController.navigate("sos") },
                                 onHistoryClick = { navController.navigate("history") },
-                                onNavClick = { navController.navigate("nav") }
+                                onNavClick = { navController.navigate("nav") },
+                                onPhoneClick = { navController.navigate("contacts") }
                             )
                         }
                         composable("music") {
                             com.rideos.ui.screens.MusicScreen(onBack = { navController.popBackStack() })
+                        }
+                        composable("contacts") {
+                            com.rideos.ui.screens.ContactsScreen(onBack = { navController.popBackStack() })
                         }
                         composable("sos") {
                             com.rideos.ui.screens.SosScreen(
@@ -96,13 +119,18 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    // Call Overlay Check
+                    // Call Overlay: listen for incoming calls while the app is open.
                     val callManager = remember { com.rideos.utils.CallManager(applicationContext) }
+                    DisposableEffect(callManager) {
+                        callManager.startListening()
+                        onDispose { callManager.stopListening() }
+                    }
                     val incomingCall by callManager.incomingCall.collectAsState()
 
                     if (incomingCall != null) {
                         com.rideos.ui.screens.CallScreen(
-                            callerName = incomingCall!!,
+                            callerName = incomingCall!!.displayName,
+                            callerNumber = incomingCall!!.number,
                             onAccept = { callManager.acceptCall() },
                             onReject = { callManager.rejectCall() }
                         )

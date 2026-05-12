@@ -3,7 +3,7 @@ package com.rideos.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.Icon
@@ -38,7 +38,7 @@ fun RideHistoryScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             BikeButton(
-                icon = Icons.Default.ArrowBack,
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
                 label = "Back",
                 onClick = onBack,
                 modifier = Modifier.size(96.dp)

@@ -27,6 +27,11 @@ class RideOSApp : Application() {
         database = Room.databaseBuilder(
             applicationContext,
             RideDatabase::class.java, "rideos-db"
-        ).build()
+        )
+            // No migrations defined yet — when the schema changes, add proper
+            // Migration objects via .addMigrations(...). For now, fall back to a
+            // destructive recreate on downgrade so older debug builds don't crash.
+            .fallbackToDestructiveMigrationOnDowngrade()
+            .build()
     }
 }

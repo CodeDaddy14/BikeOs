@@ -1,7 +1,5 @@
 package com.rideos.ui.components
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
@@ -10,7 +8,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,15 +26,14 @@ fun BikeButton(
 ) {
     val backgroundColor = if (isDanger) MaterialTheme.colorScheme.tertiary else color
 
+    // Uses the Material 3 clickable Surface overload, which provides the correct
+    // ripple indication out of the box (replaces the deprecated rememberRipple).
     Surface(
+        onClick = onClick,
         color = backgroundColor,
+        contentColor = contentColor,
         shape = MaterialTheme.shapes.medium, // Rounded corners
         modifier = modifier
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = androidx.compose.material.ripple.rememberRipple(),
-                onClick = onClick
-            )
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,

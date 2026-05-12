@@ -17,6 +17,7 @@ import com.rideos.ui.components.BikeButton
 @Composable
 fun CallScreen(
     callerName: String,
+    callerNumber: String? = null,
     onAccept: () -> Unit,
     onReject: () -> Unit
 ) {
@@ -41,6 +42,13 @@ fun CallScreen(
                 style = MaterialTheme.typography.displayLarge,
                 color = MaterialTheme.colorScheme.onBackground
             )
+            if (!callerNumber.isNullOrBlank() && callerNumber != callerName) {
+                Text(
+                    text = callerNumber,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            }
             
             Row(
                 horizontalArrangement = Arrangement.spacedBy(64.dp)
